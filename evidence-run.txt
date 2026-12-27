@@ -1,0 +1,6 @@
+[buggy] conversation=hookcheck-buggy-aa29f7d6 model_calls=4 tool_calls=5 tool_errors=4 tokens=8444 (in=8372 out=72) wall_ms=671.6 cost=$0.00 sentry=no (local only)
+[buggy] final: Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam  <-- duplicate of an old episode
+[fixed] conversation=hookcheck-fixed-cb0aa41e model_calls=1 tool_calls=3 tool_errors=0 tokens=236 (in=220 out=16) wall_ms=18.0 cost=$0.00 sentry=no (local only)
+[fixed] final: Ep.181 Lonceng Sepeda di Gang Sempit berbunyi tanpa pengendara
+
+Token cut: 8444 -> 236 (97.2% fewer), model calls 4 -> 1, tool errors 4 -> 0

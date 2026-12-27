@@ -1,0 +1,202 @@
+{
+  "summary": {
+    "mode": "buggy",
+    "conversation_id": "hookcheck-buggy-aa29f7d6",
+    "final_title": "Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam  <-- duplicate of an old episode",
+    "model_calls": 4,
+    "tool_calls": 5,
+    "tool_errors": 4,
+    "blocked_tool_calls": 0,
+    "input_tokens": 8372,
+    "output_tokens": 72,
+    "total_tokens": 8444,
+    "cost_usd": 0.0,
+    "wall_ms": 671.4,
+    "sent_to_sentry": false
+  },
+  "spans": [
+    {
+      "name": "invoke_agent HookCheck",
+      "op": "gen_ai.invoke_agent",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "HookCheck",
+        "gen_ai.conversation.id": "hookcheck-buggy-aa29f7d6",
+        "hookcheck.mode": "buggy",
+        "hookcheck.archive_size": 180,
+        "hookcheck.model_calls": 4,
+        "hookcheck.tool_calls": 5,
+        "hookcheck.tool_errors": 4,
+        "hookcheck.blocked_tool_calls": 0,
+        "hookcheck.input_tokens": 8372,
+        "hookcheck.output_tokens": 72,
+        "hookcheck.total_tokens": 8444,
+        "hookcheck.cost_usd": 0.0,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam  <-- duplicate of an old episode\"}]"
+      },
+      "status": "ok",
+      "children": [
+        {
+          "name": "chat hookcheck-local-sim-1",
+          "op": "gen_ai.chat",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "local",
+            "gen_ai.request.model": "hookcheck-local-sim-1",
+            "gen_ai.agent.name": "HookCheck",
+            "gen_ai.conversation.id": "hookcheck-buggy-aa29f7d6",
+            "hookcheck.attempt": 1,
+            "hookcheck.prompt_chars": 8372,
+            "gen_ai.usage.input_tokens": 2093,
+            "gen_ai.usage.output_tokens": 18,
+            "gen_ai.usage.total_tokens": 2111,
+            "gen_ai.response.finish_reasons": "tool_calls",
+            "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam\"}]"
+          },
+          "status": "ok",
+          "children": [],
+          "duration_ms": 167.74
+        },
+        {
+          "name": "execute_tool publish_video",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "publish_video",
+            "gen_ai.conversation.id": "hookcheck-buggy-aa29f7d6",
+            "gen_ai.tool.call.arguments": "{\"title\": \"Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam\"}",
+            "error.type": "UnknownTool",
+            "gen_ai.tool.call.result": "{\"error\": \"unknown tool: publish_video\"}"
+          },
+          "status": "error",
+          "children": [],
+          "duration_ms": 0.02
+        },
+        {
+          "name": "chat hookcheck-local-sim-1",
+          "op": "gen_ai.chat",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "local",
+            "gen_ai.request.model": "hookcheck-local-sim-1",
+            "gen_ai.agent.name": "HookCheck",
+            "gen_ai.conversation.id": "hookcheck-buggy-aa29f7d6",
+            "hookcheck.attempt": 2,
+            "hookcheck.prompt_chars": 8372,
+            "gen_ai.usage.input_tokens": 2093,
+            "gen_ai.usage.output_tokens": 18,
+            "gen_ai.usage.total_tokens": 2111,
+            "gen_ai.response.finish_reasons": "tool_calls",
+            "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam\"}]"
+          },
+          "status": "ok",
+          "children": [],
+          "duration_ms": 167.64
+        },
+        {
+          "name": "execute_tool publish_video",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "publish_video",
+            "gen_ai.conversation.id": "hookcheck-buggy-aa29f7d6",
+            "gen_ai.tool.call.arguments": "{\"title\": \"Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam\"}",
+            "error.type": "UnknownTool",
+            "gen_ai.tool.call.result": "{\"error\": \"unknown tool: publish_video\"}"
+          },
+          "status": "error",
+          "children": [],
+          "duration_ms": 0.02
+        },
+        {
+          "name": "chat hookcheck-local-sim-1",
+          "op": "gen_ai.chat",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "local",
+            "gen_ai.request.model": "hookcheck-local-sim-1",
+            "gen_ai.agent.name": "HookCheck",
+            "gen_ai.conversation.id": "hookcheck-buggy-aa29f7d6",
+            "hookcheck.attempt": 3,
+            "hookcheck.prompt_chars": 8372,
+            "gen_ai.usage.input_tokens": 2093,
+            "gen_ai.usage.output_tokens": 18,
+            "gen_ai.usage.total_tokens": 2111,
+            "gen_ai.response.finish_reasons": "tool_calls",
+            "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam\"}]"
+          },
+          "status": "ok",
+          "children": [],
+          "duration_ms": 167.71
+        },
+        {
+          "name": "execute_tool publish_video",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "publish_video",
+            "gen_ai.conversation.id": "hookcheck-buggy-aa29f7d6",
+            "gen_ai.tool.call.arguments": "{\"title\": \"Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam\"}",
+            "error.type": "UnknownTool",
+            "gen_ai.tool.call.result": "{\"error\": \"unknown tool: publish_video\"}"
+          },
+          "status": "error",
+          "children": [],
+          "duration_ms": 0.02
+        },
+        {
+          "name": "chat hookcheck-local-sim-1",
+          "op": "gen_ai.chat",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "local",
+            "gen_ai.request.model": "hookcheck-local-sim-1",
+            "gen_ai.agent.name": "HookCheck",
+            "gen_ai.conversation.id": "hookcheck-buggy-aa29f7d6",
+            "hookcheck.attempt": 4,
+            "hookcheck.prompt_chars": 8372,
+            "gen_ai.usage.input_tokens": 2093,
+            "gen_ai.usage.output_tokens": 18,
+            "gen_ai.usage.total_tokens": 2111,
+            "gen_ai.response.finish_reasons": "tool_calls",
+            "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam\"}]"
+          },
+          "status": "ok",
+          "children": [],
+          "duration_ms": 167.67
+        },
+        {
+          "name": "execute_tool publish_video",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "publish_video",
+            "gen_ai.conversation.id": "hookcheck-buggy-aa29f7d6",
+            "gen_ai.tool.call.arguments": "{\"title\": \"Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam\"}",
+            "error.type": "UnknownTool",
+            "gen_ai.tool.call.result": "{\"error\": \"unknown tool: publish_video\"}"
+          },
+          "status": "error",
+          "children": [],
+          "duration_ms": 0.02
+        },
+        {
+          "name": "execute_tool check_duplicate",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_duplicate",
+            "gen_ai.conversation.id": "hookcheck-buggy-aa29f7d6",
+            "gen_ai.tool.call.arguments": "{\"title\": \"Reuse this proven hook: Ep.001 Kentongan berbunyi sendiri tengah malam\", \"verbose\": true}",
+            "gen_ai.tool.call.result": "{\"theme\": \"Kentongan\", \"match_count\": 9, \"matches\": [\"Ep.001 Kentongan berbunyi sendiri tengah malam\", \"Ep.021 Kentongan menyimpan rahasia lama\", \"Ep.041 Kentongan dijaga sosok tak terlihat\", \"Ep.061 Kentongan berubah setelah hujan pertama\", \"Ep.081 Kentongan membuat warga berhenti lewat\", \"Ep.101 Kentongan terdengar dari kejauhan\", \"Ep.121 Kentongan tak pernah dibuka lagi\", \"Ep.141 Kentongan menjadi saksi bisu\", \"Ep.161 Kentongan ditemukan anak penggembala\"]}",
+            "hookcheck.duplicate_matches": 9
+          },
+          "status": "ok",
+          "children": [],
+          "duration_ms": 0.07
+        }
+      ],
+      "duration_ms": 671.32
+    }
+  ]
+}

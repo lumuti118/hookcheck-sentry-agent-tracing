@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HookCheck demo — buggy vs fixed (recorded run)</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#111;color:#eee;max-width:860px;margin:2rem auto;padding:0 1rem}
+pre{background:#000;border:1px solid #333;border-radius:8px;padding:1rem;overflow:auto;white-space:pre-wrap}
+.err{color:#ff7b72}.ok{color:#3fb950}button{font-size:1rem;padding:.5rem 1rem;border-radius:8px;cursor:pointer}
+</style></head><body>
+<h1>HookCheck: my Shorts agent read its 180-episode archive 4 times</h1>
+<p>Recorded replay of <code>python3 agent.py --mode both</code> (local deterministic
+model, disclosed in the DEV post; tools, tokens, latency and spans are real).
+Press play, or run it yourself — no keys, no install.</p>
+<button id="play">▶ Play recorded run</button>
+<pre id="term">$ python3 agent.py --mode both
+</pre>
+<script>
+const lines=[
+ ["[buggy] conversation=hookcheck-buggy-aa29f7d6",""],
+ ["  chat hookcheck-local-sim-1  in=2093 tokens  (full 180-episode archive in prompt)",""],
+ ["  execute_tool publish_video  ERROR UnknownTool  <- invented tool","err"],
+ ["  chat hookcheck-local-sim-1  in=2093 tokens  (retry: archive sent again)",""],
+ ["  execute_tool publish_video  ERROR UnknownTool","err"],
+ ["  chat hookcheck-local-sim-1  in=2093 tokens",""],
+ ["  execute_tool publish_video  ERROR UnknownTool","err"],
+ ["  chat hookcheck-local-sim-1  in=2093 tokens",""],
+ ["  execute_tool publish_video  ERROR UnknownTool","err"],
+ ["  execute_tool check_duplicate  9 Kentongan matches (verbose)",""],
+ ["[buggy] model_calls=4 tool_calls=5 tool_errors=4 tokens=8444 wall_ms=671 cost=$0.00","err"],
+ ["[buggy] final: Reuse Ep.001 Kentongan...  <-- a repeat of episode 1","err"],
+ ["",""],
+ ["--- fix: archive behind a tool, allowlist before execution, terse results ---","ok"],
+ ["[fixed] conversation=hookcheck-fixed-cb0aa41e",""],
+ ["  chat hookcheck-local-sim-1  in=220 tokens  (last 14 titles only)",""],
+ ["  execute_tool check_duplicate     ok","ok"],
+ ["  execute_tool check_title_length  ok","ok"],
+ ["  execute_tool next_slot           ok","ok"],
+ ["[fixed] model_calls=1 tool_calls=3 tool_errors=0 tokens=236 wall_ms=18 cost=$0.00","ok"],
+ ["[fixed] final: Ep.181 Lonceng Sepeda di Gang Sempit berbunyi tanpa pengendara","ok"],
+ ["",""],
+ ["Token cut: 8444 -> 236 (97.2% fewer), model calls 4 -> 1, tool errors 4 -> 0","ok"],
+];
+const term=document.getElementById('term');
+document.getElementById('play').onclick=async()=>{
+ term.textContent="$ python3 agent.py --mode both\n";
+ for(const [text,cls] of lines){
+   const span=document.createElement('span'); if(cls)span.className=cls;
+   span.textContent=text+"\n"; term.appendChild(span);
+   await new Promise(r=>setTimeout(r,650));
+ }
+};
+</script></body></html>

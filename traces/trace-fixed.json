@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "mode": "fixed",
+    "conversation_id": "hookcheck-fixed-cb0aa41e",
+    "final_title": "Ep.181 Lonceng Sepeda di Gang Sempit berbunyi tanpa pengendara",
+    "model_calls": 1,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "blocked_tool_calls": 0,
+    "input_tokens": 220,
+    "output_tokens": 16,
+    "total_tokens": 236,
+    "cost_usd": 0.0,
+    "wall_ms": 18.0,
+    "sent_to_sentry": false
+  },
+  "spans": [
+    {
+      "name": "invoke_agent HookCheck",
+      "op": "gen_ai.invoke_agent",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "HookCheck",
+        "gen_ai.conversation.id": "hookcheck-fixed-cb0aa41e",
+        "hookcheck.mode": "fixed",
+        "hookcheck.archive_size": 180,
+        "hookcheck.model_calls": 1,
+        "hookcheck.tool_calls": 3,
+        "hookcheck.tool_errors": 0,
+        "hookcheck.blocked_tool_calls": 0,
+        "hookcheck.input_tokens": 220,
+        "hookcheck.output_tokens": 16,
+        "hookcheck.total_tokens": 236,
+        "hookcheck.cost_usd": 0.0,
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Ep.181 Lonceng Sepeda di Gang Sempit berbunyi tanpa pengendara\"}]"
+      },
+      "status": "ok",
+      "children": [
+        {
+          "name": "chat hookcheck-local-sim-1",
+          "op": "gen_ai.chat",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "local",
+            "gen_ai.request.model": "hookcheck-local-sim-1",
+            "gen_ai.agent.name": "HookCheck",
+            "gen_ai.conversation.id": "hookcheck-fixed-cb0aa41e",
+            "hookcheck.attempt": 1,
+            "hookcheck.prompt_chars": 878,
+            "gen_ai.usage.input_tokens": 220,
+            "gen_ai.usage.output_tokens": 16,
+            "gen_ai.usage.total_tokens": 236,
+            "gen_ai.response.finish_reasons": "tool_calls",
+            "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"Ep.181 Lonceng Sepeda di Gang Sempit berbunyi tanpa pengendara\"}]"
+          },
+          "status": "ok",
+          "children": [],
+          "duration_ms": 17.74
+        },
+        {
+          "name": "execute_tool check_duplicate",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_duplicate",
+            "gen_ai.conversation.id": "hookcheck-fixed-cb0aa41e",
+            "gen_ai.tool.call.arguments": "{\"title\": \"Ep.181 Lonceng Sepeda di Gang Sempit berbunyi tanpa pengendara\"}",
+            "gen_ai.tool.call.result": "{\"theme\": null, \"match_count\": 0}"
+          },
+          "status": "ok",
+          "children": [],
+          "duration_ms": 0.07
+        },
+        {
+          "name": "execute_tool check_title_length",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_title_length",
+            "gen_ai.conversation.id": "hookcheck-fixed-cb0aa41e",
+            "gen_ai.tool.call.arguments": "{\"title\": \"Ep.181 Lonceng Sepeda di Gang Sempit berbunyi tanpa pengendara\"}",
+            "gen_ai.tool.call.result": "{\"chars\": 62, \"ok_for_shorts\": false}"
+          },
+          "status": "ok",
+          "children": [],
+          "duration_ms": 0.01
+        },
+        {
+          "name": "execute_tool next_slot",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "next_slot",
+            "gen_ai.conversation.id": "hookcheck-fixed-cb0aa41e",
+            "gen_ai.tool.call.arguments": "{\"day_offset\": 1}",
+            "gen_ai.tool.call.result": "{\"slot\": \"tomorrow 19:00 WIB (+1d)\", \"posts_that_day\": 5}"
+          },
+          "status": "ok",
+          "children": [],
+          "duration_ms": 0.01
+        }
+      ],
+      "duration_ms": 17.93
+    }
+  ]
+}
